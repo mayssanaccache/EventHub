@@ -1,4 +1,3 @@
-<p>carte-evenement works!</p>
 <article [class.termine]="termine()">
   <app-badge-categorie [categorie]="evenement().categorie" />
   <h2>
@@ -8,6 +7,7 @@
   <p>{{ evenement().date | date: 'EEE d MMM y, HH:mm' }}</p>
   <p>{{ evenement().lieu }}</p>
   <p>{{ evenement().gratuit ? 'Gratuit' : 'Payant' }}</p>
+  <p>{{ (evenement().capacite - evenement().placesReservees) | etatPlaces: 10 }}</p>
   @if (termine()) {
     <p>Terminé</p>
   }

@@ -1,9 +1,41 @@
-<p>liste works!</p>
 <main>
   <h1>Événements des clubs étudiants</h1>
   <p>Favoris : {{ favoris().length }}</p>
+  <section class="filtres" aria-label="Recherche et filtres">
+    <label>
+      Rechercher un événement ou un club
+      <input
+        type="search"
+        [ngModel]="recherche()"
+        (ngModelChange)="recherche.set($event)"
+      />
+    </label>
+    <label>
+      Catégorie
+      <select [ngModel]="categorie()" (ngModelChange)="categorie.set($event)">
+        <option value="">Toutes</option>
+        <option value="atelier">Atelier</option>
+        <option value="conference">Conférence</option>
+        <option value="competition">Compétition</option>
+        <option value="sortie">Sortie</option>
+      </select>
+    </label>
+    <label>
+      Trier par
+      <select [ngModel]="tri()" (ngModelChange)="tri.set($event)">
+        <option value="dateAsc">Date croissante</option>
+        <option value="dateDesc">Date décroissante</option>
+        <option value="places">Places restantes</option>
+      </select>
+    </label>
+  </section>
   <section aria-label="Liste des événements">
-    @for (e of evenements.liste(); track e.id) {
+    @for (
+      e of evenements.liste()
+        | filtreEvenements: recherche() : categorie()
+        | triEvenements: tri();
+      track e.id
+    ) {
       <app-carte-evenement [evenement]="e" (favori)="ajouterFavori($event)" />
     } @empty {
       <p>Aucun événement ne correspond à votre recherche</p>

@@ -1,0 +1,32 @@
+:host {
+  display: block;
+}
+
+article {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  box-shadow: 0 2px 8px #102a4312;
+}
+
+article h2,
+article p {
+  margin: 0.25rem 0;
+}
+
+article button {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+article > a:last-child {
+  align-self: flex-start;
+  margin-top: 0.4rem;
+}
+
+article.termine {
+  color: #596579;
+  background: #e7ebf0;
+  filter: grayscale(0.75);
+}

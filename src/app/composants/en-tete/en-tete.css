@@ -1,0 +1,49 @@
+:host {
+  display: block;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem max(1rem, calc((100% - 1120px) / 2));
+  color: #fff;
+  background: #102a43;
+}
+
+header a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+header .actif {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+header button {
+  padding: 0.45rem 0.75rem;
+  color: #102a43;
+  background: #fff;
+}
+
+@media (max-width: 640px) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  header nav {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+}

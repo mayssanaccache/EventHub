@@ -1,0 +1,14 @@
+:host {
+  display: block;
+}
+
+footer {
+  padding: 1rem;
+  color: #fff;
+  text-align: center;
+  background: #102a43;
+}
+
+footer p {
+  margin: 0;
+}

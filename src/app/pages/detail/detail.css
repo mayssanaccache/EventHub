@@ -1,0 +1,14 @@
+.barre {
+  width: min(100%, 38rem);
+  height: 1rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dbe3ec;
+}
+
+.rempli {
+  height: 100%;
+  border-radius: inherit;
+  background: #16835d;
+  transition: width 180ms ease;
+}

@@ -5,6 +5,7 @@ import { Session } from './session';
 import { ecrireStockage, lireStockage } from './stockage';
 
 const CLE_STOCKAGE = 'eventhub.reservations';
+const RESERVATIONS_INITIALES: Reservation[] = [];
 
 function estReservation(valeur: unknown): valeur is Reservation {
   if (typeof valeur !== 'object' || valeur === null) {
@@ -35,7 +36,7 @@ export class Reservations {
   private readonly evenements = inject(Evenements);
   private readonly session = inject(Session);
   private readonly _liste = signal(
-    lireStockage(CLE_STOCKAGE, [] as Reservation[], lireReservations),
+    lireStockage(CLE_STOCKAGE, RESERVATIONS_INITIALES, lireReservations),
   );
   readonly liste = this._liste.asReadonly();
   readonly nombre = computed(() => {

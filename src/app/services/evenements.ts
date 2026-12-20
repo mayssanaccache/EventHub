@@ -4,7 +4,11 @@ import { Categorie, Evenement } from '../modeles/evenement';
 import { ecrireStockage, lireStockage } from './stockage';
 
 const CLE_STOCKAGE = 'eventhub.evenements';
-const CATEGORIES: Categorie[] = ['atelier', 'conference', 'competition', 'sortie'];
+const CATEGORIES: readonly string[] = ['atelier', 'conference', 'competition', 'sortie'];
+
+function estCategorie(valeur: unknown): valeur is Categorie {
+  return typeof valeur === 'string' && CATEGORIES.includes(valeur);
+}
 
 function estEvenement(valeur: unknown): valeur is Evenement {
   if (typeof valeur !== 'object' || valeur === null) {
@@ -16,7 +20,7 @@ function estEvenement(valeur: unknown): valeur is Evenement {
     typeof evenement['id'] === 'number' &&
     typeof evenement['titre'] === 'string' &&
     typeof evenement['description'] === 'string' &&
-    CATEGORIES.includes(evenement['categorie'] as Categorie) &&
+    estCategorie(evenement['categorie']) &&
     typeof evenement['club'] === 'string' &&
     evenement['date'] instanceof Date &&
     !Number.isNaN(evenement['date'].getTime()) &&

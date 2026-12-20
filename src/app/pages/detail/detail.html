@@ -1,1 +1,37 @@
-<p>detail works!</p>
+<main>
+  @if (evenement(); as evenement) {
+    <app-badge-categorie [categorie]="evenement.categorie" />
+    <h1>{{ evenement.titre }}</h1>
+    <p>{{ evenement.description }}</p>
+    <p>Organisé par : {{ evenement.club }}</p>
+    <p>Date : {{ evenement.date | date: 'EEE d MMM y, HH:mm' }}</p>
+    <p>Lieu : {{ evenement.lieu }}</p>
+    <p>{{ evenement.gratuit ? 'Gratuit' : 'Payant' }}</p>
+    <p>Capacité : {{ evenement.capacite }} personnes</p>
+    <p>Places réservées : {{ evenement.placesReservees }}</p>
+    <p>{{ (evenement.capacite - evenement.placesReservees) | etatPlaces }}</p>
+    <div
+      class="barre"
+      role="progressbar"
+      [attr.aria-valuenow]="evenement.placesReservees"
+      [attr.aria-valuemin]="0"
+      [attr.aria-valuemax]="evenement.capacite"
+      aria-label="Places réservées"
+    >
+      <div class="rempli" [style.width.%]="pourcentage()"></div>
+    </div>
+
+    @if (reservations.aDejaReserve(evenement.id)) {
+      <p>Vous êtes déjà inscrit</p>
+    } @else if (evenement.placesReservees >= evenement.capacite) {
+      <p>Événement complet</p>
+    } @else if (termine()) {
+      <p>Événement terminé</p>
+    } @else {
+      <a [routerLink]="['/evenements', evenement.id, 'reserver']">Réserver</a>
+    }
+  } @else {
+    <h1>Événement introuvable</h1>
+    <a routerLink="/evenements">Retour aux événements</a>
+  }
+</main>

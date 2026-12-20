@@ -1,1 +1,17 @@
-<p>mes-reservations works!</p>
+<main>
+  <h1>Mes réservations</h1>
+  @for (reservation of mesReservations(); track reservation.id) {
+    @if (evenements.trouver(reservation.evenementId); as evenement) {
+      <article>
+        <h2>{{ evenement.titre }}</h2>
+        <p>Date de l’événement : {{ evenement.date | date: 'EEE d MMM y, HH:mm' }}</p>
+        <p>Places réservées : {{ reservation.nbPlaces }}</p>
+        <p>Date de réservation : {{ reservation.dateReservation | date: 'EEE d MMM y, HH:mm' }}</p>
+        <button type="button" (click)="annuler(reservation.id)">Annuler</button>
+      </article>
+    }
+  } @empty {
+    <p>Vous n’avez pas encore de réservation.</p>
+    <a routerLink="/evenements">Découvrir les événements</a>
+  }
+</main>

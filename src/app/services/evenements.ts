@@ -1,10 +1,44 @@
 import { Injectable, signal } from '@angular/core';
 import { EVENEMENTS_INITIAUX } from '../donnees/evenements';
-import { Evenement } from '../modeles/evenement';
+import { Categorie, Evenement } from '../modeles/evenement';
+import { ecrireStockage, lireStockage } from './stockage';
+
+const CLE_STOCKAGE = 'eventhub.evenements';
+const CATEGORIES: Categorie[] = ['atelier', 'conference', 'competition', 'sortie'];
+
+function estEvenement(valeur: unknown): valeur is Evenement {
+  if (typeof valeur !== 'object' || valeur === null) {
+    return false;
+  }
+
+  const evenement = valeur as Record<string, unknown>;
+  return (
+    typeof evenement['id'] === 'number' &&
+    typeof evenement['titre'] === 'string' &&
+    typeof evenement['description'] === 'string' &&
+    CATEGORIES.includes(evenement['categorie'] as Categorie) &&
+    typeof evenement['club'] === 'string' &&
+    evenement['date'] instanceof Date &&
+    !Number.isNaN(evenement['date'].getTime()) &&
+    typeof evenement['lieu'] === 'string' &&
+    typeof evenement['capacite'] === 'number' &&
+    typeof evenement['placesReservees'] === 'number' &&
+    typeof evenement['gratuit'] === 'boolean'
+  );
+}
+
+function lireEvenements(valeur: unknown): Evenement[] {
+  if (!Array.isArray(valeur) || !valeur.every(estEvenement)) {
+    throw new Error('Les événements enregistrés sont invalides.');
+  }
+  return valeur;
+}
 
 @Injectable({ providedIn: 'root' })
 export class Evenements {
-  private readonly _liste = signal<Evenement[]>(EVENEMENTS_INITIAUX);
+  private readonly _liste = signal(
+    lireStockage(CLE_STOCKAGE, EVENEMENTS_INITIAUX, lireEvenements),
+  );
   readonly liste = this._liste.asReadonly();
 
   trouver(id: number): Evenement | undefined {
@@ -19,6 +53,7 @@ export class Evenements {
     };
 
     this._liste.update((liste) => [...liste, nouvelEvenement]);
+    this.sauvegarder();
     return nouvelEvenement;
   }
 
@@ -35,6 +70,7 @@ export class Evenements {
           : element,
       ),
     );
+    this.sauvegarder();
     return true;
   }
 
@@ -46,5 +82,10 @@ export class Evenements {
           : element,
       ),
     );
+    this.sauvegarder();
+  }
+
+  private sauvegarder(): void {
+    ecrireStockage(CLE_STOCKAGE, this._liste());
   }
 }

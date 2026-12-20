@@ -1,59 +1,59 @@
-# Eventhub
+# EventHub
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.2.
+EventHub est une SPA Angular 22 destinée à consulter les événements des clubs étudiants, réserver des places et publier de nouveaux événements. L’application utilise des composants standalone et le mode zoneless. Elle ne contacte aucun serveur : les comptes sont simulés et les données restent dans le navigateur.
 
-## Development server
+## Installation et lancement
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Prérequis : Node.js compatible avec Angular CLI 22 et npm.
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Ouvrir ensuite `http://localhost:4200`. Il est également possible de lancer le serveur avec `npx ng serve`.
+
+Pour compiler ou lancer les tests :
 
 ```bash
-ng generate --help
+npm run build
+npm test -- --watch=false
 ```
 
-## Building
+## Comptes de démonstration
 
-To build the project run:
+| Rôle | Identifiant | Mot de passe |
+|---|---|---|
+| Étudiant | `etudiant@iset.tn` | `etudiant123` |
+| Organisateur | `club@iset.tn` | `club123` |
 
-```bash
-ng build
-```
+L’authentification est simulée côté client : elle ne constitue pas un mécanisme de sécurité.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## État des exigences fonctionnelles
 
-## Running unit tests
+| Exigence | État | Résumé |
+|---|---|---|
+| EF-01 | Réalisée | En-tête, navigation, état de session, compteur et pied de page différé |
+| EF-02 | Réalisée | Liste, cartes, catégories, favoris et événements terminés |
+| EF-03 | Réalisée | Recherche, filtres, tri et pipes d’état des places |
+| EF-04 | Réalisée | Détail, capacité, disponibilité et cas introuvable |
+| EF-05 | Réalisée | Connexion réactive, guards et retour après authentification |
+| EF-06 | Réalisée | Réservation réactive et validateurs personnalisés |
+| EF-07 | Réalisée | Réservations personnelles, annulation et libération des places |
+| EF-08 | Réalisée | Création d’événement et validation de date future |
+| EF-09 | Réalisée | Page 404 avec retour à la liste |
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Bonus réalisés
 
-```bash
-ng test
-```
+- Persistance dans `localStorage` pour la session, les événements et les réservations. Les dates sont reconverties en objets `Date` au chargement.
+- Mise en page responsive avec CSS écrit à la main.
 
-## Running end-to-end tests
+## Difficultés rencontrées
 
-For end-to-end (e2e) testing, run:
+- Le test initial généré par Angular attendait l’écran d’exemple et ne fournissait pas de routeur. Le test a été adapté à l’en-tête EventHub et configure désormais `provideRouter`.
+- La capacité disponible doit être contrôlée à la fois dans le formulaire et au moment de la réservation afin d’éviter de dépasser le nombre de places.
+- Les données de date sérialisées par `localStorage` doivent être restaurées en objets `Date` pour que les pipes et les comparaisons restent fiables.
 
-```bash
-ng e2e
-```
+## Captures d’écran
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Les emplacements pour les captures à ajouter manuellement sont indiqués dans [`docs/README.md`](./docs/README.md).

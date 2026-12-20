@@ -1,1 +1,12 @@
 <p>liste works!</p>
+<main>
+  <h1>Événements des clubs étudiants</h1>
+  <p>Favoris : {{ favoris().length }}</p>
+  <section aria-label="Liste des événements">
+    @for (e of evenements.liste(); track e.id) {
+      <app-carte-evenement [evenement]="e" (favori)="ajouterFavori($event)" />
+    } @empty {
+      <p>Aucun événement ne correspond à votre recherche</p>
+    }
+  </section>
+</main>

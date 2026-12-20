@@ -1,0 +1,21 @@
+<p>en-tete works!</p>
+<header>
+  <a routerLink="/evenements" routerLinkActive="actif" aria-label="EventHub, accueil">
+    <strong>EventHub</strong>
+  </a>
+  <nav aria-label="Navigation principale">
+    <a routerLink="/evenements" routerLinkActive="actif">Événements</a>
+    @if (session.estConnecte()) {
+      <a routerLink="/mes-reservations" routerLinkActive="actif">
+        Mes réservations ({{ reservations.nombre() }})
+      </a>
+      @if (session.role() === 'organisateur') {
+        <a routerLink="/organisateur/nouveau" routerLinkActive="actif">Nouvel événement</a>
+      }
+      <span>{{ session.utilisateur()?.nom }}</span>
+      <button type="button" (click)="deconnecter()">Déconnexion</button>
+    } @else {
+      <a routerLink="/connexion" routerLinkActive="actif">Connexion</a>
+    }
+  </nav>
+</header>

@@ -1,1 +1,9 @@
+<app-en-tete />
 <router-outlet />
+@defer (on viewport) {
+  <app-pied-page />
+} @placeholder {
+  <div class="pied-page-placeholder" aria-hidden="true"></div>
+} @loading {
+  <p>Chargement du pied de page…</p>
+}

@@ -1,1 +1,62 @@
-<p>reservation works!</p>
+<main>
+  @if (evenement(); as evenement) {
+    <h1>Réserver : {{ evenement.titre }}</h1>
+    @if (confirme) {
+      <p role="status">Votre réservation est confirmée.</p>
+      <a routerLink="/mes-reservations">Aller à Mes réservations</a>
+    } @else if (reservations.aDejaReserve(evenement.id)) {
+      <p>Vous êtes déjà inscrit à cet événement.</p>
+    } @else if (evenement.placesReservees >= evenement.capacite) {
+      <p>Événement complet : aucune réservation possible.</p>
+    } @else if (termine()) {
+      <p>Cet événement est terminé.</p>
+    } @else {
+      <form [formGroup]="formulaire" (ngSubmit)="reserver()">
+        <label for="nom">Nom complet</label>
+        <input id="nom" type="text" formControlName="nom" autocomplete="name" />
+        @if (formulaire.controls.nom.invalid && formulaire.controls.nom.touched) {
+          <p class="erreur">
+            @if (formulaire.controls.nom.hasError('required')) {
+              Le nom est obligatoire.
+            } @else {
+              Saisissez au moins deux mots.
+            }
+          </p>
+        }
+
+        <label for="telephone">Téléphone (8 chiffres)</label>
+        <input id="telephone" type="tel" formControlName="telephone" autocomplete="tel" />
+        @if (formulaire.controls.telephone.invalid && formulaire.controls.telephone.touched) {
+          <p class="erreur">Saisissez un numéro de téléphone de 8 chiffres.</p>
+        }
+
+        <label for="nbPlaces">Nombre de places (1 à 4)</label>
+        <input id="nbPlaces" type="number" formControlName="nbPlaces" min="1" max="4" />
+        @if (formulaire.controls.nbPlaces.invalid && formulaire.controls.nbPlaces.touched) {
+          <p class="erreur">
+            @if (formulaire.controls.nbPlaces.hasError('placesDisponibles')) {
+              Le nombre demandé dépasse les places restantes.
+            } @else {
+              Choisissez entre 1 et 4 places.
+            }
+          </p>
+        }
+
+        <label>
+          <input type="checkbox" formControlName="reglement" />
+          J’accepte le règlement de l’événement
+        </label>
+        @if (formulaire.controls.reglement.invalid && formulaire.controls.reglement.touched) {
+          <p class="erreur">Vous devez accepter le règlement.</p>
+        }
+        @if (erreurPlaces) {
+          <p class="erreur" role="alert">Les places demandées ne sont plus disponibles.</p>
+        }
+        <button type="submit">Confirmer la réservation</button>
+      </form>
+    }
+  } @else {
+    <h1>Événement introuvable</h1>
+    <a routerLink="/evenements">Retour aux événements</a>
+  }
+</main>
